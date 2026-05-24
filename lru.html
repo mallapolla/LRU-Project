@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LRU Cache Visualizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="app">
+    <h1>LRU Cache Visualizer</h1>
+    <p class="subtitle">Visualize how Least Recently Used Cache works</p>
+
+    <div class="card controls">
+      
+      <!-- CREATE CACHE -->
+      <div class="row">
+        <input type="number" id="capacity" placeholder="Cache Capacity" />
+        <button class="primary" onclick="createCache()">Create Cache</button>
+      </div>
+
+      <!-- PUT OPERATION -->
+      <div class="row">
+        <!-- KEY: ALPHANUMERIC -->
+        <input 
+          type="text" 
+          id="putKey" 
+          placeholder="Key (alphabet or numeric)" 
+        />
+
+        <!-- VALUE: ALPHANUMERIC -->
+        <input 
+          type="text" 
+          id="putValue" 
+          placeholder="Value (alphabet or numeric)" 
+        />
+
+        <button class="success" onclick="putItem()">Put</button>
+      </div>
+
+      <!-- GET OPERATION -->
+      <div class="row">
+        <input 
+          type="text" 
+          id="getKey" 
+          placeholder="Key (alphabet or numeric)" 
+        />
+        <button class="info" onclick="getItem()">Get</button>
+      </div>
+
+    </div>
+
+    <!-- CACHE VISUALIZATION -->
+    <div class="card">
+      <h2>Cache State</h2>
+      <div class="cache" id="cacheDisplay"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div id="toastContainer"></div>
+
+  <!-- BACK BUTTON -->
+  <button class="home-btn" onclick="goHome()">Back</button>
+
+  <script>
+    function goHome() {
+      window.location.href = "index.html";
+    }
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>
